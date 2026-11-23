@@ -1,35 +1,29 @@
 {
-  "name": "haven-book",
-  "version": "1.0.0",
+  "name": "havenbook",
+  "version": "2.0.0",
   "private": true,
-  "dependencies": {
-    "axios": "^1.6.7",
-    "json-server": "^0.17.4",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-router-dom": "^6.22.0",
-    "react-scripts": "5.0.1"
-  },
-  "devDependencies": {
-    "concurrently": "^8.2.2"
+  "description": "HavenBook — website bán sách và môi trường kiểm thử OSS",
+  "engines": {
+    "node": ">=22"
   },
   "scripts": {
-    "start": "node server.js",
-    "client": "react-scripts start",
-    "server": "node server.js",
-    "dev": "concurrently \"npm run server\" \"npm run client\"",
-    "build": "react-scripts build"
+    "dev": "concurrently -k \"node --watch server/index.cjs\" \"vite --host 0.0.0.0\"",
+    "build": "vite build",
+    "start": "node server/index.cjs",
+    "test": "node --test tests/api.test.cjs",
+    "test:ui": "node tests/ui.cjs"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "express": "^4.21.2",
+    "google-auth-library": "^10.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.1",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "vite": "^7.0.0",
+    "playwright": "^1.55.1"
   }
 }

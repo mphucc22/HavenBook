@@ -1,1 +1,7 @@
-node_modules
+node_modules/
+dist/
+.env
+db.json
+db.json.tmp
+*.log
+test-results/
